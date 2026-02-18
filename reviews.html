@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Creamy Cravings | Reviews</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="images/logo.png" alt="Creamy Cravings logo">
+      <div>
+        <h1>Creamy Cravings</h1>
+        <p>Real opinions from real customers 🤎</p>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="checkout.html">Checkout</a>
+      <a class="active" href="reviews.html">Reviews</a>
+      <span class="cart-mini">Cart: <strong data-cart-count>0</strong></span>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="section-head">
+      <h2>Reviews</h2>
+      <p class="muted">Leave one, read them all.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;">
+
+      <!-- Add a Review -->
+      <form id="reviewForm" class="card">
+        <h3 style="margin:0 0 10px;">Leave a review</h3>
+
+        <label>
+          Your name
+          <input id="reviewName" required placeholder="e.g., Danaya"/>
+        </label>
+
+        <label style="margin-top:10px;">
+          Rating
+          <select id="reviewRating" required>
+            <option value="">Select</option>
+            <option>5 ⭐</option>
+            <option>4 ⭐</option>
+            <option>3 ⭐</option>
+            <option>2 ⭐</option>
+            <option>1 ⭐</option>
+          </select>
+        </label>
+
+        <label style="margin-top:10px;">
+          Your review
+          <textarea id="reviewText" rows="4" required placeholder="Tell us what you think..."></textarea>
+        </label>
+
+        <button class="btn btn-primary" type="submit" style="margin-top:10px;">
+          Post Review
+        </button>
+
+        <p class="muted small" style="margin-top:10px;">
+          Saved on your device for now (local storage).
+        </p>
+      </form>
+
+      <!-- Review List -->
+      <div class="card">
+        <h3 style="margin:0 0 10px;">All reviews</h3>
+        <div id="reviewList" class="muted"></div>
+
+        <button id="clearReviewsBtn" class="btn" type="button" style="margin-top:12px;">
+          Clear reviews (this device)
+        </button>
+        <p class="muted small" style="margin-top:8px;">
+          This only clears reviews from your browser/device.
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p class="muted small">© <span id="year"></span> Creamy Cravings</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("reviewForm");
+      const list = document.getElementById("reviewList");
+      const clearBtn = document.getElementById("clearReviewsBtn");
+
+      function render() {
+        const reviews = CC.getReviews();
+        if (!reviews.length) {
+          list.innerHTML = "<p>No reviews yet. Be the first!</p>";
+          return;
+        }
+
+        list.innerHTML = reviews.slice().reverse().map(r => `
+          <div class="card" style="margin-bottom:12px;background:#fffdf8;">
+            <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <strong>${CC.escapeHtml(r.name)}</strong>
+              <span class="muted">${CC.escapeHtml(r.rating)}</span>
+            </div>
+            <p style="margin:8px 0 0;">${CC.escapeHtml(r.text)}</p>
+            <p class="muted small" style="margin:10px 0 0;">${new Date(r.date).toLocaleString()}</p>
+          </div>
+        `).join("");
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("reviewName").value.trim();
+        const rating = document.getElementById("reviewRating").value;
+        const text = document.getElementById("reviewText").value.trim();
+
+        const reviews = CC.getReviews();
+        reviews.push({ name, rating, text, date: new Date().toISOString() });
+        CC.setReviews(reviews);
+
+        form.reset();
+        render();
+      });
+
+      clearBtn.addEventListener("click", () => {
+        localStorage.removeItem("cc_reviews");
+        render();
+      });
+
+      render();
+    });
+  </script>
+</body>
+</html>

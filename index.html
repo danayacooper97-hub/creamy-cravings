@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Creamy Cravings | Home</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="topbar">
+    <div class="brand">
+      <img src="images/logo.png" alt="Creamy Cravings logo">
+      <div>
+        <h1>Creamy Cravings</h1>
+        <p>Soft. Rich. Creamy. Made with love.</p>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a class="active" href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="checkout.html">Checkout</a>
+      <span class="cart-mini">Cart: <strong data-cart-count>0</strong></span>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="box">
+        <h2>Your new favorite cheesecake spot 🤎</h2>
+        <p>
+          Choose your flavor, customize your cheesecake, and place your order through WhatsApp.
+        </p>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn btn-primary" href="menu.html">Shop Cheesecakes</a>
+          <a class="btn btn-ghost" href="#reviews">Leave a Review</a>
+        </div>
+
+        <div class="notice">
+          <strong>Checkout redirects to WhatsApp:</strong>
+          <span class="mono">+1 (242) 438-5630</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN -->
+  <main class="container">
+
+    <!-- HOW IT WORKS -->
+    <section class="card">
+      <h3>How it works</h3>
+      <ol class="muted" style="line-height:1.7;">
+        <li>Go to the Menu page.</li>
+        <li>Click a cheesecake to see details.</li>
+        <li>Add to cart and checkout.</li>
+        <li>You’ll be redirected to WhatsApp to confirm your order.</li>
+      </ol>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews" style="margin-top:20px;">
+      <div class="section-head">
+        <h3>Customer Reviews</h3>
+        <p class="muted">Leave your honest opinion 🤎</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;">
+
+        <!-- Review Form -->
+        <form id="reviewForm" class="card">
+          <label>
+            Your name
+            <input id="reviewName" required placeholder="e.g., Danaya"/>
+          </label>
+
+          <label style="margin-top:10px;">
+            Rating
+            <select id="reviewRating" required>
+              <option value="">Select</option>
+              <option>5 ⭐</option>
+              <option>4 ⭐</option>
+              <option>3 ⭐</option>
+              <option>2 ⭐</option>
+              <option>1 ⭐</option>
+            </select>
+          </label>
+
+          <label style="margin-top:10px;">
+            Review
+            <textarea id="reviewText" rows="4" required placeholder="Write something sweet..."></textarea>
+          </label>
+
+          <button class="btn btn-primary" type="submit" style="margin-top:10px;">
+            Post Review
+          </button>
+        </form>
+
+        <!-- Review List -->
+        <div class="card">
+          <h3 style="margin:0 0 10px;">What people are saying</h3>
+          <div id="reviewList" class="muted"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p class="muted small">© <span id="year"></span> Creamy Cravings</p>
+  </footer>
+
+  <script src="app.js"></script>
+
+  <!-- Reviews Script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const list = document.getElementById("reviewList");
+      const form = document.getElementById("reviewForm");
+
+      function render() {
+        const reviews = CC.getReviews();
+
+        if (!reviews.length) {
+          list.innerHTML = "<p>No reviews yet. Be the first!</p>";
+          return;
+        }
+
+        list.innerHTML = reviews.slice().reverse().map(r => `
+          <div class="card" style="margin-bottom:12px;background:#fffdf8;">
+            <strong>${CC.escapeHtml(r.name)}</strong>
+            <p>${CC.escapeHtml(r.rating)}</p>
+            <p>${CC.escapeHtml(r.text)}</p>
+          </div>
+        `).join("");
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const name = reviewName.value.trim();
+        const rating = reviewRating.value;
+        const text = reviewText.value.trim();
+
+        const reviews = CC.getReviews();
+        reviews.push({ name, rating, text, date: new Date().toISOString() });
+
+        CC.setReviews(reviews);
+        form.reset();
+        render();
+      });
+
+      render();
+    });
+  </script>
+
+</body>
+</html>

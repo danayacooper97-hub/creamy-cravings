@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Creamy Cravings | Menu</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <img src="images/logo.png">
+    <div>
+      <h1>Creamy Cravings</h1>
+      <p>Pick your cheesecake flavor 🤎</p>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a class="active" href="menu.html">Menu</a>
+    <a href="checkout.html">Checkout</a>
+    <span class="cart-mini">Cart: <strong data-cart-count>0</strong></span>
+  </nav>
+</header>
+
+<main class="container">
+  <h2>Cheesecake Menu</h2>
+  <p class="muted">Click a cheesecake to pull down details.</p>
+
+  <div class="grid" id="productGrid"></div>
+</main>
+
+<footer class="footer">
+  <p class="muted small">© <span id="year"></span> Creamy Cravings</p>
+</footer>
+
+<script src="app.js"></script>
+<script src="menu.js"></script>
+
+</body>
+</html>
